@@ -1,0 +1,55 @@
+FIGMA MAKE KO STOCKROOM BACKEND SE CONNECT KARNA
+=================================================
+
+IMPORTANT:
+- Local StockRoom app aur Figma Make preview alag origins par chal sakte hain.
+- Figma Make browser preview localhost:5000 ko direct call nahin kar sakta jab tak
+  backend ko HTTPS tunnel/public HTTPS URL se expose na kiya jaye.
+- CORS sirf allowed browser origins ko permit karta hai; CORS authentication nahin hai.
+- Temporary tunnel URL kisi aur ke paas ho to woh backend tak pohanch sakta hai.
+  Sirf demo/sample data use karein; real business data expose na karein.
+
+PART A — LOCAL PROJECT
+1. INSTALL.bat ek baar run karein.
+2. backend/.env mein Groq API key add karein.
+3. RUN_STOCKROOM.bat run karein.
+4. Local dashboard: http://localhost:5173
+5. Backend health: http://127.0.0.1:5000/api/health
+
+PART B — FIGMA MAKE PREVIEW KE LIYE TEMPORARY HTTPS TUNNEL
+1. Cloudflare Quick Tunnel documentation open karein:
+   https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/
+2. Windows ke liye cloudflared install karein (official downloads):
+   https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+3. StockRoom ka backend chalna chahiye (RUN_STOCKROOM.bat se).
+4. Ek naya terminal open karein aur run karein:
+      cloudflared tunnel --url http://127.0.0.1:5000
+5. Terminal ek HTTPS URL dega, misal:
+      https://random-words.trycloudflare.com
+   Apna actual URL copy karein. Example URL use na karein.
+6. backend/.env mein CORS_ORIGINS line add/update karein:
+      CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://www.figma.com,https://figma.com
+   Agar Figma published site ka origin alag hai, uska exact origin comma ke baad add karein.
+7. Flask backend band karke restart karein, taake updated CORS settings load ho jayein.
+8. Figma Make project ke src/App.tsx mein API config ki line dhoondein:
+      const API_BASE_URL = ...
+   Us line ko apne real tunnel origin se replace karein, /api add na karein:
+      const API_BASE_URL = 'https://random-words.trycloudflare.com'
+      const API = `${API_BASE_URL}/api`
+   Ye URL Figma Make project ke frontend source mein set karein.
+9. Figma Make preview reload karein. Inventory cards/products load hone chahiye.
+10. Agar phir CORS error aaye, browser console ke error mein jo exact Origin show ho,
+    us origin ko backend/.env ke CORS_ORIGINS mein add karke Flask restart karein.
+
+IMPORTANT ABOUT QUICK TUNNELS
+- Quick Tunnel random URL deta hai; restart par URL change ho sakta hai.
+- Tunnel tab tak active hota hai jab tak cloudflared process chal raha ho.
+- Cloudflare ke mutabiq Quick Tunnels testing/development ke liye hain, production ke liye nahin.
+- Tunnel band karne ke liye us terminal mein Ctrl+C press karein.
+
+FOR SIR / CLASS SUBMISSION
+- ZIP project source code submit karein.
+- PROJECT_REPORT.md report ka starting draft hai.
+- Local demonstration ke liye RUN_STOCKROOM.bat use karein.
+- Figma Make link UI prototype/preview hai; backend availability ke liye laptop/backend/tunnel
+  demonstration ke waqt running hona zaroori hai.

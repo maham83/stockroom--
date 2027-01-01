@@ -1,0 +1,26 @@
+STOCKROOM AI AGENT - SUBMISSION CHECKLIST
+========================================
+
+FILES TO GIVE YOUR TEACHER
+[ ] StockRoom_Submission_Ready.zip (source code)
+[ ] PROJECT_REPORT.md (project report draft; convert to Word/PDF if required)
+[ ] Figma Make project link (interface/design preview)
+
+LIVE DEMONSTRATION
+[ ] Run INSTALL.bat only once on the demo laptop.
+[ ] Configure backend/.env with the demo Groq key on that laptop.
+[ ] Run RUN_STOCKROOM.bat.
+[ ] Open http://localhost:5173.
+[ ] Confirm products and dashboard statistics load.
+[ ] Test add product, stock in, stock out and low-stock view.
+[ ] Test AI inventory question after verifying Groq chat works.
+[ ] Test AI delete request and show the confirmation button before deletion.
+
+DO NOT SUBMIT
+- backend/.env (contains your private Groq API key)
+- backend/venv/
+- node_modules/
+- backend/inventory.db if it contains any private or personal inventory data
+
+For the teacher's laptop, the teacher needs Python, Node.js, internet for package installation,
+and their own Groq API key (unless the project is run using a securely configured demo backend).
